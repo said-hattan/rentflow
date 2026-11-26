@@ -1,0 +1,111 @@
+/* =====================================================================
+   RentFlow — Module Locations — CSS écrit à la main
+   Aucun framework externe.
+   ===================================================================== */
+
+/* Variables */
+:root {
+    --primary:   #2563eb;
+    --danger:    #dc2626;
+    --success:   #16a34a;
+    --warning:   #d97706;
+    --secondary: #6b7280;
+    --bg:        #f9fafb;
+    --surface:   #ffffff;
+    --border:    #e5e7eb;
+    --text:      #111827;
+    --text-muted:#6b7280;
+    --radius:    6px;
+    --shadow:    0 1px 3px rgba(0,0,0,.1);
+}
+
+/* Reset minimal */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+/* Layout */
+.container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.page-footer  { margin-top: 1.5rem; }
+
+/* Boutons */
+.btn {
+    display: inline-block; padding: .5rem 1rem;
+    border: none; border-radius: var(--radius);
+    cursor: pointer; text-decoration: none;
+    font-size: .9rem; font-weight: 500;
+    transition: opacity .15s;
+}
+.btn:hover { opacity: .85; }
+.btn-primary   { background: var(--primary);   color: #fff; }
+.btn-secondary { background: var(--secondary); color: #fff; }
+.btn-danger    { background: var(--danger);    color: #fff; }
+.btn-sm        { padding: .25rem .6rem; font-size: .8rem; }
+
+/* Alertes */
+.alert {
+    padding: .8rem 1rem; border-radius: var(--radius);
+    margin-bottom: 1rem; font-weight: 500;
+}
+.alert-success { background: #dcfce7; color: #166534; border-left: 4px solid var(--success); }
+.alert-error   { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger);  }
+
+/* Tableau */
+.table {
+    width: 100%; border-collapse: collapse;
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+}
+.table th, .table td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+.table th { background: #f3f4f6; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.table tbody tr:hover { background: #f9fafb; }
+.table .actions { white-space: nowrap; }
+
+/* Badges statut */
+.badge {
+    display: inline-block; padding: .2rem .6rem;
+    border-radius: 999px; font-size: .75rem; font-weight: 600;
+}
+.badge-en_attente { background: #fef9c3; color: #854d0e; }
+.badge-confirmee  { background: #dbeafe; color: #1e40af; }
+.badge-terminee   { background: #dcfce7; color: #166534; }
+.badge-annulee    { background: #f3f4f6; color: #6b7280; text-decoration: line-through; }
+
+/* Lignes colorées dans l'historique */
+.row-statut-annulee td { color: var(--text-muted); }
+
+/* Formulaire */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: .35rem; font-weight: 500; font-size: .9rem; }
+.form-group select,
+.form-group input[type="date"],
+.form-group input[type="text"] {
+    width: 100%; padding: .5rem .75rem;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: .95rem; background: var(--surface);
+}
+.form-group select:focus,
+.form-group input:focus {
+    outline: 2px solid var(--primary); outline-offset: 1px;
+}
+.form-row     { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-actions { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.required     { color: var(--danger); }
+
+/* Aperçu du prix */
+.price-preview {
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    border-radius: var(--radius); padding: .75rem 1rem;
+    margin-bottom: 1rem; font-size: .95rem;
+}
+.price-preview small { display: block; color: var(--text-muted); font-size: .8rem; margin-top: .25rem; }
+
+/* Filtres historique */
+.filter-form  { background: var(--surface); padding: 1rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1.5rem; }
+.filter-row   { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+.filter-row .form-group { flex: 1; min-width: 160px; margin-bottom: 0; }
+.filter-actions { display: flex; gap: .5rem; }
+.result-count { margin-bottom: .75rem; color: var(--text-muted); }
+
+/* État vide */
+.empty-state { text-align: center; padding: 3rem; color: var(--text-muted); }
